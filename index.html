@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stopwatch</title>
+  <style>
+    .hours { color: green; }
+    .minutes { color: red; }
+    .seconds { color: blue; }
+    .display { font-size: 2em; }
+    button { margin: 5px; }
+  </style>
+</head>
+<body>
+  <div class="display">
+    <span id="hh" class="hours">00</span>:
+    <span id="mm" class="minutes">00</span>:
+    <span id="ss" class="seconds">00</span>
+  </div>
+  <button onclick="start()">Start</button>
+  <button onclick="pause()">Pause</button>
+  <button onclick="reset()">Reset</button>
+
+  <script>
+    let timer, startTime, elapsed = 0;
+    const hh = document.getElementById('hh');
+    const mm = document.getElementById('mm');
+    const ss = document.getElementById('ss');
+
+    function update(){
+      let total = Date.now() - startTime + elapsed;
+      let h = Math.floor(total/3600000);
+      let m = Math.floor((total%3600000)/60000);
+      let s = Math.floor((total%60000)/1000);
+      hh.textContent = String(h).padStart(2,'0');
+      mm.textContent = String(m).padStart(2,'0');
+      ss.textContent = String(s).padStart(2,'0');
+    }
+    function start(){ if(!timer){ startTime=Date.now(); timer=setInterval(update,500);} }
+    function pause(){ if(timer){ clearInterval(timer); timer=null; elapsed+=Date.now()-startTime; }}
+    function reset(){ clearInterval(timer); timer=null; elapsed=0; hh.textContent=mm.textContent=ss.textContent='00'; }
+  </script>
+</body>
+</html>
